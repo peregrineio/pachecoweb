@@ -28,9 +28,9 @@ import {
   Star,
   MapPin,
   Loader2,
-  ChevronDown,
 } from "lucide-react";
-import { FIRM, PRACTICE_AREAS, ATTORNEYS, OFFICES, CASE_TYPES } from "@/lib/constants";
+import { FIRM, PRACTICE_AREAS, OFFICES } from "@/lib/constants";
+import { Hero } from "@/components/sections/hero";
 
 const formSchema = z.object({
   name: z.string().min(2, "Nombre requerido"),
@@ -103,9 +103,6 @@ const testimonialsEs = [
 ];
 
 export function SpanishHomepageContent() {
-  const heroRef = useRef(null);
-  const heroInView = useInView(heroRef, { once: true });
-
   const areasRef = useRef(null);
   const areasInView = useInView(areasRef, { once: true, margin: "-100px" });
 
@@ -146,121 +143,10 @@ export function SpanishHomepageContent() {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-    },
-  };
-
   return (
     <>
-      {/* Hero Section */}
-      <section
-        ref={heroRef}
-        className="relative min-h-screen flex items-center bg-navy overflow-hidden"
-      >
-        {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-navy via-navy to-navy-dark" />
-        <div className="absolute inset-0 bg-[url('/hero-bg.jpg')] bg-cover bg-center opacity-20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent" />
-
-        <div className="container-site relative z-10 pt-32 pb-20">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate={heroInView ? "visible" : "hidden"}
-            className="max-w-4xl"
-          >
-            {/* Eyebrow */}
-            <motion.p
-              variants={itemVariants}
-              className="text-gold text-sm uppercase tracking-widest mb-6"
-            >
-              Abogados de Lesiones Personales en Houston · Hablamos Español
-            </motion.p>
-
-            {/* Headline */}
-            <motion.h1
-              variants={itemVariants}
-              className="font-display text-5xl md:text-6xl lg:text-7xl text-white leading-tight mb-6"
-            >
-              Peleamos Hasta Que{" "}
-              <span className="text-gold italic">Usted Gane.</span>
-            </motion.h1>
-
-            {/* Subheadline */}
-            <motion.p
-              variants={itemVariants}
-              className="text-cream/70 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl"
-            >
-              Pacheco Couceiro Law Firm — ahora sirviendo a Houston, TX.
-              Representación agresiva, cero honorarios a menos que ganemos.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 mb-12"
-            >
-              <Link
-                href="#formulario"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gold hover:bg-gold-light text-navy font-semibold rounded-lg transition-colors"
-              >
-                Consulta Gratuita
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <a
-                href={`tel:${phoneNumber}`}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-cream/30 text-cream rounded-lg hover:bg-white/5 transition-colors"
-              >
-                <Phone className="w-5 h-5" />
-                Llamar: {FIRM.phone}
-              </a>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div
-              variants={itemVariants}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-gold/20"
-            >
-              {[
-                { value: "$0", label: "Costos Iniciales" },
-                { value: "10+", label: "Años de Experiencia" },
-                { value: "4", label: "Oficinas en Texas" },
-                { value: "24/7", label: "Disponible Siempre" },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <span className="block text-gold text-3xl font-bold font-display">
-                    {stat.value}
-                  </span>
-                  <span className="text-cream/60 text-sm">{stat.label}</span>
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <ChevronDown className="w-8 h-8 text-gold/50 animate-bounce" />
-        </motion.div>
-      </section>
+      {/* Hero Section - Using shared component with Spanish content */}
+      <Hero lang="es" />
 
       {/* Trust Bar */}
       <section className="py-4 bg-cream">
